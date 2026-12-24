@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>চ্যানেল ডেস্ক</title><meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:#f3f5f4;--card:#fff;--ink:#17211d;--mut:#5b6863;--line:#d8dfdb;--act:#0b6b4f;--actink:#fff;--soft:#e6efeb;--bad:#b3261e;--badbg:#fbe9e7;--ok:#0b6b4f;--warn:#8a5a00}
+@media(prefers-color-scheme:dark){:root{--bg:#111715;--card:#1a2220;--ink:#e8efec;--mut:#9aaaa3;--line:#2e3a36;--act:#5fd0a8;--actink:#06251b;--soft:#22302b;--bad:#ff9d94;--badbg:#3a1f1c;--ok:#5fd0a8;--warn:#f0c163}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hind Siliguri","Noto Sans Bengali",Vrinda,system-ui,sans-serif}
+[hidden]{display:none!important}
+header{display:flex;gap:16px;align-items:center;justify-content:space-between;padding:16px 24px;border-bottom:1px solid var(--line);background:var(--card)}
+h1{font-size:22px;margin:0}h2{font-size:17px;margin:0 0 12px}
+main{display:grid;grid-template-columns:300px minmax(0,1fr);gap:24px;padding:24px;max-width:1240px;margin:auto;align-items:start}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr);padding:16px}header{padding:12px 16px}}
+button,input,select,textarea{font:inherit;color:inherit}
+button{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:7px 14px;cursor:pointer;min-height:40px}
+button:hover{border-color:var(--act)}button:disabled{opacity:.5;cursor:default}
+button.pri{background:var(--act);color:var(--actink);border-color:var(--act);font-weight:600}
+:focus-visible{outline:3px solid var(--act);outline-offset:2px}
+input:not([type=checkbox]):not([type=file]),select,textarea{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:8px 10px;min-height:42px}
+textarea{resize:vertical;min-height:92px}label{display:block;font-size:14px;color:var(--mut)}label>input,label>select,label>textarea{margin-top:4px;color:var(--ink);font-size:16px}
+.ch{border-top:1px solid var(--line);padding:14px 0}.ch:last-of-type{border-bottom:1px solid var(--line)}
+.chh{display:flex;gap:10px;align-items:center}.dot{width:14px;height:14px;border-radius:4px;flex:none}.chh b{flex:1;line-height:1.3;overflow-wrap:anywhere}
+.st{font-size:14px;color:var(--mut);margin:4px 0 8px 24px}.st.on{color:var(--ok);font-weight:600}.ch .row{margin-left:24px;display:flex;gap:8px;flex-wrap:wrap}
+details{margin:8px 0 0 24px}summary{cursor:pointer;font-size:14px;color:var(--mut)}details label{margin-top:8px}
+#drop{display:block;border:2px dashed var(--line);border-radius:12px;padding:30px 20px;text-align:center;cursor:pointer;background:var(--card);color:var(--ink);font-size:16px}#drop.over,#drop:hover,#drop:focus-within{border-color:var(--act);background:var(--soft)}#drop b{display:block;font-size:18px}
+.vh{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:20px 0;padding:14px 16px;background:var(--soft);border-radius:12px}.bar label{flex:1 1 130px}.bar button{flex:none}
+.it{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:0 0 16px;overflow:hidden}
+.ith{display:flex;gap:12px;align-items:center;padding:10px 16px;border-bottom:1px solid var(--line)}.ith span{flex:1;min-width:0;overflow-wrap:anywhere;font-size:14px;color:var(--mut)}
+.g{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;padding:16px;border:0;margin:0;min-width:0}.g>*{grid-column:span 6}.g .h{grid-column:span 3}.g .t{grid-column:span 2}@media(max-width:560px){.g .h,.g .t{grid-column:span 6}}
+.hint{font-size:14px;color:var(--mut);margin:0}.cnt{float:right;font-variant-numeric:tabular-nums}
+.chk{display:flex;gap:10px;align-items:flex-start;color:var(--ink)}.chk input{width:20px;height:20px;margin:2px 0 0;flex:none}
+.msg{padding:10px 16px;border-top:1px solid var(--line);font-size:15px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}.msg.bad{background:var(--badbg);color:var(--bad)}.msg.ok{color:var(--ok);font-weight:600}
+progress{flex:1 1 160px;height:10px;accent-color:var(--act)}
+#go{display:flex;gap:16px;align-items:center;justify-content:flex-end;flex-wrap:wrap;margin:8px 0 36px}
+#up ul{list-style:none;padding:0;margin:0}#up li{display:flex;gap:12px;padding:10px 0;border-top:1px solid var(--line);align-items:baseline;flex-wrap:wrap}#up li .w{flex:0 0 210px;font-variant-numeric:tabular-nums}#up li .n{flex:1 1 220px;overflow-wrap:anywhere}
+a{color:var(--act)}dialog{border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);max-width:620px;width:calc(100% - 32px);padding:24px}dialog::backdrop{background:#0008}dialog li{margin:8px 0}code{background:var(--soft);padding:2px 6px;border-radius:5px;overflow-wrap:anywhere;user-select:all}
+.end{display:flex;gap:10px;justify-content:flex-end;margin-top:16px}
+</style></head><body>
+<header><h1>চ্যানেল ডেস্ক</h1><button id="setBtn">Google সেটআপ</button></header>
+<main><section><h2>চ্যানেল</h2><div id="chs"></div><p class="hint" style="margin-top:12px">যুক্ত করার পর প্রায় ১ ঘণ্টা লগইন থাকে। সময় শেষ হলে আবার যুক্ত করুন।</p></section>
+<div><section><h2>নতুন ভিডিও</h2>
+<label id="drop"><b>ভিডিও এখানে টেনে ছাড়ুন</b>অথবা ক্লিক করে বাছুন। একসাথে অনেকগুলো দেওয়া যাবে।<input class="vh" type="file" id="files" accept="video/*" multiple></label>
+<div class="bar" id="bulk" hidden><label>চ্যানেল<select id="bCh"></select></label><label>প্রথম তারিখ<input type="date" id="bD"></label><label>সময়<input type="time" id="bT" value="18:00"></label><label>কত দিন পর পর<input type="number" id="bN" min="1" max="60" value="2"></label><button id="bGo">এই চ্যানেলের তারিখ বসান</button></div>
+<div id="items" style="margin-top:20px"></div>
+<div id="go" hidden><span class="hint" id="goMsg" role="status"></span><button class="pri" id="start">সব আপলোড ও শিডিউল করুন</button></div></section>
+<section id="up"><h2>সামনে যা পাবলিশ হবে</h2><p class="hint" id="upEmpty">চ্যানেল যুক্ত করলে আগে থেকে শিডিউল করা ভিডিও এখানে দেখা যাবে।</p><ul id="upL"></ul></section></div></main>
+<dialog id="dlg"><h2>Google সেটআপ (একবারই)</h2><p class="hint" id="fileWarn" hidden style="color:var(--bad)">এখানে Google লগইন কাজ করবে না, কারণ পেজটা প্রিভিউ বা ফাইল থেকে খোলা। আগে Vercel-এ তুলুন, তারপর Vercel-এর লিংক থেকে খুলুন।</p><ol>
+<li><a href="https://console.cloud.google.com" target="_blank" rel="noopener">Google Cloud Console</a>-এ নতুন Project বানান।</li>
+<li>APIs &amp; Services &gt; Library থেকে <b>YouTube Data API v3</b> Enable করুন।</li>
+<li>OAuth consent screen-এ <b>External</b> বাছুন। Audience &gt; Test users-এ আপনার চ্যানেলের Gmail যোগ করুন।</li>
+<li>Credentials &gt; Create credentials &gt; OAuth client ID &gt; <b>Web application</b> বাছুন।</li>
+<li><b>Authorized JavaScript origins</b>-এ এটা বসান: <code id="org"></code></li>
+<li>যে Client ID পাবেন সেটা নিচে দিন। Client Secret লাগবে না।</li></ol>
+
+<label>Client ID<input id="cid" placeholder="123456-abc.apps.googleusercontent.com" autocomplete="off" spellcheck="false"></label><p class="hint" id="cidErr" role="alert" style="color:var(--bad)"></p>
+<div class="end"><button id="dClose">বন্ধ করুন</button><button class="pri" id="dSave">সেভ করুন</button></div></dialog>
+<script src="https://accounts.google.com/gsi/client" async></script>
+<script>
+"use strict";
+const $=i=>document.getElementById(i),API="https://www.googleapis.com/youtube/v3/",UP="https://www.googleapis.com/upload/youtube/v3/";
+const SCOPE="https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.readonly";
+const el=(t,p={},...k)=>{const e=document.createElement(t);for(const a in p)a==="class"?e.className=p[a]:a in e?e[a]=p[a]:e.setAttribute(a,p[a]);e.append(...k.filter(x=>x!=null));return e};
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+const DEF=[["@growthwitharfan","Growth with Arfan","#7b61ff","en","27","America/New_York"],["@besserlebenab60","Besser leben ab 60","#2e8b57","de","27","Europe/Berlin"],["@cybersecuritywitharfan","Cyber Security with Arfan","#16a5c8","en","28","America/New_York"],["@ruhestandindeutschland","Ruhestand in Deutschland","#d09a1e","de","27","Europe/Berlin"]];
+const ZN={"Europe/Berlin":"জার্মানি","America/New_York":"নিউ ইয়র্ক","Europe/London":"লন্ডন","Asia/Dhaka":"বাংলাদেশ"};
+const saved=store.get("cd_prefs",{});
+const CH=DEF.map(([handle,name,color,lang,cat,tz])=>({handle,name,color,lang,cat,tz,footer:"",tags:"",...saved[handle],token:null,exp:0,up:[]}));
+const savePrefs=()=>store.set("cd_prefs",Object.fromEntries(CH.map(c=>[c.handle,{tz:c.tz,footer:c.footer,tags:c.tags}])));
+const on=(c,m=0)=>!!c.token&&c.exp>Date.now()+m*6e4;
+let items=[],running=false,seq=0;
+
+/* time: wall clock in a zone -> UTC */
+const wall=(ms,z)=>{const p=Object.fromEntries(new Intl.DateTimeFormat("en-CA",{timeZone:z,hourCycle:"h23",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit"}).formatToParts(ms).map(x=>[x.type,x.value]));return{d:`${p.year}-${p.month}-${p.day}`,t:`${p.hour}:${p.minute}`}};
+function toUTC(d,t,z){if(!d||!t)return null;const w=Date.parse(`${d}T${t}:00Z`);if(isNaN(w))return null;let u=w;for(let i=0;i<3;i++){const x=wall(u,z);u+=w-Date.parse(`${x.d}T${x.t}:00Z`)}return u}
+const show=(ms,z)=>new Intl.DateTimeFormat("bn-BD",{timeZone:z,weekday:"short",day:"numeric",month:"short",hour:"numeric",minute:"2-digit"}).format(ms);
+const addDays=(d,n)=>new Date(Date.parse(d+"T00:00:00Z")+n*864e5).toISOString().slice(0,10);
+
+/* errors */
+const ERR={quotaExceeded:"আজকের API লিমিট শেষ। কাল আবার চেষ্টা করুন।",uploadLimitExceeded:"YouTube এই চ্যানেলে আজ আর আপলোড নিচ্ছে না। ২৪ ঘণ্টা পর চেষ্টা করুন।",youtubeSignupRequired:"এই অ্যাকাউন্টে কোনো YouTube চ্যানেল নেই।",invalidPublishAt:"পাবলিশের সময় ঠিক নেই।",authError:"লগইনের সময় শেষ। চ্যানেলটা আবার যুক্ত করুন।",accessNotConfigured:"Google Cloud-এ YouTube Data API v3 Enable করা নেই।",insufficientPermissions:"সব অনুমতি দেওয়া হয়নি। আবার যুক্ত করে সব ঘরে টিক দিন।"};
+const errOf=(s,b)=>{let j={};try{j=JSON.parse(b)}catch{}const r=j.error?.errors?.[0]?.reason;const e=new Error(ERR[r]||(s===401?ERR.authError:j.error?.message)||`YouTube সমস্যা (${s})`);e.status=s;return e};
+async function api(c,p){const r=await fetch(API+p,{headers:{Authorization:"Bearer "+c.token}});const b=await r.text();if(!r.ok)throw errOf(r.status,b);return JSON.parse(b)}
+
+/* connect */
+function connect(want){const id=store.get("cd_cid","");if(!id)return openDlg();
+ const say=(m)=>{want.note=m;drawCh()};
+ if(!window.google?.accounts?.oauth2)return say("Google লগইন লোড হয়নি। ইন্টারনেট দেখে পেজটা রিফ্রেশ করুন।");
+ google.accounts.oauth2.initTokenClient({client_id:id,scope:SCOPE,prompt:"select_account",
+  error_callback:e=>say(e.type==="popup_failed_to_open"?"ব্রাউজার লগইন উইন্ডো আটকে দিয়েছে। এই সাইটে popup চালু করুন।":"লগইন শেষ হয়নি।"),
+  callback:async r=>{if(r.error)return say("লগইন হয়নি: "+r.error);
+   try{const t={token:r.access_token};const d=await api(t,"channels?part=snippet,contentDetails&mine=true");const x=d.items?.[0];if(!x)throw new Error(ERR.youtubeSignupRequired);
+    const h=(x.snippet.customUrl||"").toLowerCase(),c=CH.find(c=>c.handle===h);
+    if(!c)return say(`আপনি "${x.snippet.title}" বেছেছেন, এটা তালিকায় নেই। আবার চেষ্টা করে সঠিক চ্যানেল বাছুন।`);
+    c.token=r.access_token;c.exp=Date.now()+(+r.expires_in||3600)*1e3;c.list=x.contentDetails.relatedPlaylists.uploads;c.note="";
+    if(c!==want)want.note=`আপনি "${c.name}" বেছেছেন, তাই সেটা যুক্ত হয়েছে।`;
+    items.forEach(refresh);drawCh();await upcoming(c)}catch(e){say(e.message)}}}).requestAccessToken()}
+async function upcoming(c){try{const l=await api(c,`playlistItems?part=contentDetails&maxResults=50&playlistId=${encodeURIComponent(c.list)}`);const ids=(l.items||[]).map(i=>i.contentDetails.videoId);
+  const v=ids.length?await api(c,"videos?part=snippet,status&id="+ids.join(",")):{items:[]};
+  c.up=v.items.filter(i=>i.status.publishAt&&Date.parse(i.status.publishAt)>Date.now()).map(i=>({id:i.id,title:i.snippet.title,at:Date.parse(i.status.publishAt)}))}catch(e){if(e.status!==404)c.note="আগের শিডিউল আনা যায়নি: "+e.message}drawCh();drawUp()}
+function drawUp(){const a=CH.flatMap(c=>c.up.map(v=>({...v,c}))).sort((x,y)=>x.at-y.at);$("upEmpty").hidden=!!a.length;if(!a.length&&CH.some(c=>on(c)))$("upEmpty").textContent="এখন কোনো ভিডিও শিডিউল করা নেই।";
+ $("upL").replaceChildren(...a.map(v=>el("li",{},el("span",{class:"dot",style:"background:"+v.c.color}),el("span",{class:"w"},show(v.at)),el("a",{class:"n",href:"https://studio.youtube.com/video/"+encodeURIComponent(v.id)+"/edit",target:"_blank",rel:"noopener"},v.title),el("span",{class:"hint"},v.c.name))))}
+function drawCh(){const open=new Set([...document.querySelectorAll("#chs details[open]")].map(d=>d.dataset.h));
+ $("chs").replaceChildren(...CH.map(c=>{const d=el("details",{open:open.has(c.handle)},el("summary",{},"চ্যানেলের ডিফল্ট"),
+  el("label",{},"পাবলিশের সময় কোন দেশের",el("select",{onchange(){c.tz=this.value;savePrefs();items.forEach(refresh)}},...Object.entries(ZN).map(([z,n])=>el("option",{value:z,selected:z===c.tz},n)))),
+  el("label",{},"সব description-এর শেষে যা থাকবে",el("textarea",{value:c.footer,onchange(){c.footer=this.value;savePrefs();items.forEach(refresh)}})),
+  el("label",{},"সব ভিডিওর সাধারণ tags",el("input",{value:c.tags,placeholder:"tag1, tag2",onchange(){c.tags=this.value;savePrefs();items.forEach(refresh)}})));d.dataset.h=c.handle;
+  return el("div",{class:"ch"},el("div",{class:"chh"},el("span",{class:"dot",style:"background:"+c.color}),el("b",{},c.name)),el("div",{class:"st"+(on(c)?" on":"")},on(c)?"যুক্ত আছে":"যুক্ত নেই"),
+   c.note?el("div",{class:"st",role:"status",style:"color:var(--bad)"},c.note):null,el("div",{class:"row"},el("button",{onclick:()=>connect(c)},on(c)?"আবার যুক্ত করুন":"যুক্ত করুন")),d)}))}
+
+/* items */
+const bytes=s=>new TextEncoder().encode(s).length;
+const fullDesc=(i)=>[i.desc.trim(),i.ch?.footer.trim()].filter(Boolean).join("\n\n");
+const fullTags=i=>[...new Set([...i.tags.split(","),...(i.ch?.tags||"").split(",")].map(t=>t.trim().replace(/^#/,"")).filter(Boolean))];
+const tagLen=a=>a.reduce((n,t)=>n+t.length+(t.includes(" ")?2:0),0)+Math.max(0,a.length-1);
+function check(i){const e=[];if(!i.ch)e.push("চ্যানেল বাছুন");if(!i.title.trim())e.push("টাইটেল লিখুন");if([...i.title].length>100)e.push("টাইটেল ১০০ অক্ষরের বেশি");if(/[<>]/.test(i.title+fullDesc(i)))e.push("টাইটেল বা description-এ < > চিহ্ন দেওয়া যাবে না");if(bytes(fullDesc(i))>5000)e.push("Description বেশি লম্বা");if(tagLen(fullTags(i))>500)e.push("Tags বেশি হয়ে গেছে");
+ const u=i.ch&&toUTC(i.d,i.t,i.ch.tz);if(!i.d||!i.t)e.push("তারিখ ও সময় দিন");else if(i.ch&&u<Date.now()+15*6e4)e.push("সময় অন্তত ১৫ মিনিট পরে হতে হবে");
+ if(i.thumb&&i.thumb.size>2097152)e.push("থাম্বনেইল 2 MB-র বেশি");return e}
+function addFiles(fs){for(const f of fs){if(!f.type.startsWith("video/")&&!/\.(mp4|mov|mkv|webm|avi|m4v)$/i.test(f.name))continue;if(items.some(i=>i.file.name===f.name&&i.file.size===f.size&&i.file.lastModified===f.lastModified))continue;
+  const i={n:++seq,file:f,ch:null,title:f.name.replace(/\.[^.]+$/,"").replace(/[_]+/g," ").trim(),desc:"",tags:"",d:"",t:"18:00",ai:false,thumb:null,state:"new",tried:false};items.push(i);build(i);$("items").append(i.el)}layout()}
+function build(i){const inp=(k,o)=>el(o.tag||"input",{...o,tag:undefined,value:i[k],oninput(){i[k]=this.value;refresh(i)}});
+ i.dot=el("span",{class:"dot",style:"flex:none;background:var(--line)"});i.rm=el("button",{onclick(){items=items.filter(x=>x!==i);i.el.remove();layout()}},"সরান");
+ i.sel=el("select",{onchange(){i.ch=CH.find(c=>c.handle===this.value)||null;refresh(i)}},el("option",{value:""},"চ্যানেল বাছুন"),...CH.map(c=>el("option",{value:c.handle},c.name)));
+ i.cnt=el("span",{class:"cnt"});i.inD=inp("d",{type:"date"});i.inT=inp("t",{type:"time"});i.zl=el("span",{},"সময়");i.when=el("p",{class:"hint"});i.msg=el("div",{class:"msg",hidden:true,role:"status"});
+ i.fs=el("fieldset",{class:"g"},el("label",{class:"t"},"চ্যানেল",i.sel),el("label",{class:"t"},"তারিখ",i.inD),el("label",{class:"t"},i.zl,i.inT),i.when,el("label",{},i.cnt,"টাইটেল",inp("title",{})),el("label",{},"Description",inp("desc",{tag:"textarea"})),el("label",{class:"h"},"Tags (কমা দিয়ে)",inp("tags",{})),
+  el("label",{class:"h"},"থাম্বনেইল (JPG/PNG, 2 MB পর্যন্ত)",el("input",{type:"file",accept:"image/jpeg,image/png",style:"display:block;max-width:100%",onchange(){i.thumb=this.files[0]||null;refresh(i)}})),
+  el("label",{class:"chk"},el("input",{type:"checkbox",onchange(){i.ai=this.checked}}),el("span",{},"ভিডিওতে বাস্তবের মতো দেখতে AI-বানানো বা বদলানো মানুষ, জায়গা বা ঘটনা আছে। YouTube এটা জানাতে বলে।")));
+ i.el=el("article",{class:"it"},el("div",{class:"ith"},i.dot,el("span",{},`${i.file.name} · ${(i.file.size/1048576).toFixed(1)} MB`),i.rm),i.fs,i.msg);refresh(i)}
+function setMsg(i,cls,...k){i.msg.className="msg "+cls;i.msg.hidden=!k.length;i.msg.replaceChildren(...k)}
+function refresh(i){i.dot.style.background=i.ch?.color||"var(--line)";i.sel.value=i.ch?.handle||"";i.inD.value=i.d;i.inT.value=i.t;i.cnt.textContent=[...i.title].length+"/100";i.zl.textContent=i.ch?`সময় (${ZN[i.ch.tz]})`:"সময়";
+ const u=i.ch&&toUTC(i.d,i.t,i.ch.tz);const clash=u&&(i.ch.up.some(v=>v.at===u&&v.id!==i.vid)||items.some(x=>x!==i&&x.ch===i.ch&&toUTC(x.d,x.t,x.ch.tz)===u));
+ i.when.textContent=u?`আপনার সময়ে: ${show(u)}`+(clash?"। এই চ্যানেলে একই সময়ে আরেকটা ভিডিও আছে।":""):"";
+ if(i.state==="new"){const e=i.tried?check(i):[];e.length?setMsg(i,"bad",e.join(" · ")):setMsg(i,"")}
+ if(i.state==="wait"&&on(i.ch)){i.state="new";setMsg(i,"")}
+ if(i.state==="thumb"&&on(i.ch))done(i,true)}
+function layout(){const p=items.filter(i=>["new","wait","fail"].includes(i.state));$("go").hidden=!p.length;$("bulk").hidden=!p.length;$("start").disabled=running;$("start").textContent=running?"আপলোড চলছে…":"সব আপলোড ও শিডিউল করুন"}
+
+/* upload */
+function xhr(m,url,h,body,prog){return new Promise((ok,no)=>{const x=new XMLHttpRequest;x.open(m,url);for(const k in h)x.setRequestHeader(k,h[k]);if(prog)x.upload.onprogress=e=>prog(e.loaded);x.onload=()=>ok(x);x.onerror=()=>{const e=new Error("ইন্টারনেট সংযোগ কেটে গেছে।");e.net=true;no(e)};x.send(body)})}
+const nap=s=>new Promise(r=>setTimeout(r,s*1e3));
+async function send(i){const f=i.file,type=f.type||"video/mp4",bar=el("progress",{max:1,value:0}),pc=el("span",{},"শুরু হচ্ছে…");setMsg(i,"",bar,pc);
+ const prog=n=>{bar.value=n/f.size;pc.textContent=n>=f.size?"YouTube-এ জমা হচ্ছে…":new Intl.NumberFormat("bn-BD",{style:"percent"}).format(Math.floor(n/f.size*100)/100)};
+ if(!i.url){const meta={snippet:{title:i.title.trim(),description:fullDesc(i),tags:fullTags(i),categoryId:i.ch.cat,defaultLanguage:i.ch.lang,defaultAudioLanguage:i.ch.lang},status:{privacyStatus:"private",publishAt:new Date(toUTC(i.d,i.t,i.ch.tz)).toISOString(),selfDeclaredMadeForKids:false,containsSyntheticMedia:i.ai}};
+  const r=await xhr("POST",UP+"videos?uploadType=resumable&part=snippet,status&notifySubscribers=true",{Authorization:"Bearer "+i.ch.token,"Content-Type":"application/json; charset=UTF-8","X-Upload-Content-Type":type,"X-Upload-Content-Length":f.size},JSON.stringify(meta));
+  if(r.status!==200)throw errOf(r.status,r.responseText);i.url=r.getResponseHeader("Location");if(!i.url)throw new Error("YouTube আপলোড লিংক দেয়নি। আবার চেষ্টা করুন।");i.from=0}
+ else i.ask=true;
+ for(let n=0;;n++){try{let r;
+   if(i.ask){r=await xhr("PUT",i.url,{"Content-Range":`bytes */${f.size}`},null);if(r.status===308){const g=r.getResponseHeader("Range");i.from=g?+g.split("-")[1]+1:0;i.ask=false;continue}}
+   else r=await xhr("PUT",i.url,i.from?{"Content-Type":type,"Content-Range":`bytes ${i.from}-${f.size-1}/${f.size}`}:{"Content-Type":type},i.from?f.slice(i.from):f,l=>prog(i.from+l));
+   if(r.status===200||r.status===201){i.vid=JSON.parse(r.responseText).id;return}
+   if(r.status===404||r.status===410){i.url=null;throw new Error("আপলোডের সেশন শেষ হয়ে গেছে। YouTube Studio-তে ভিডিওটা নেই দেখে আবার চেষ্টা করুন।")}
+   if(r.status<500&&r.status!==308)throw errOf(r.status,r.responseText);const e=new Error("YouTube সাড়া দিচ্ছে না।");e.net=true;throw e}
+  catch(e){if(!e.net||n>=6)throw e;i.ask=true;pc.textContent="সংযোগ কেটে গেছে, আবার চেষ্টা হচ্ছে…";await nap(Math.min(30,2**n))}}}
+async function thumb(i){const r=await xhr("POST",UP+"thumbnails/set?videoId="+encodeURIComponent(i.vid),{Authorization:"Bearer "+i.ch.token,"Content-Type":i.thumb.type},i.thumb);if(r.status!==200)throw r.status===403?new Error("থাম্বনেইল বসেনি। youtube.com/verify থেকে চ্যানেলটা ফোন দিয়ে verify করুন, তারপর আবার দিন।"):errOf(r.status,r.responseText)}
+const link=i=>el("a",{href:"https://studio.youtube.com/video/"+encodeURIComponent(i.vid)+"/edit",target:"_blank",rel:"noopener"},"Studio-তে দেখুন");
+async function done(i,retry){if(i.busy)return;i.busy=true;try{if(i.thumb){if(!on(i.ch))throw new Error("ভিডিও শিডিউল হয়েছে, থাম্বনেইল বাকি। চ্যানেলটা আবার যুক্ত করুন।");await thumb(i)}i.state="done";i.fs.hidden=true;i.el.querySelector(".ith span:nth-child(2)").textContent=i.title+" · "+i.ch.name;setMsg(i,"ok","শিডিউল হয়েছে: "+show(toUTC(i.d,i.t,i.ch.tz)),link(i))}
+ catch(e){i.state="thumb";setMsg(i,"bad","ভিডিও শিডিউল হয়েছে। "+e.message,link(i),el("button",{onclick:()=>done(i,true)},"থাম্বনেইল আবার দিন"))}i.busy=false}
+async function start(){if(running)return;const p=items.filter(i=>["new","wait","fail"].includes(i.state));let bad=0;for(const i of p){i.tried=true;if(i.state==="new"){refresh(i);if(check(i).length)bad++}}
+ if(bad){$("goMsg").textContent="লাল লেখাগুলো ঠিক করুন, তারপর আবার চাপুন।";return p.find(i=>check(i).length)?.el.scrollIntoView({behavior:"smooth",block:"center"})}
+ const off=[...new Set(p.map(i=>i.ch))].filter(c=>!on(c,2));if(off.length){$("goMsg").textContent="আগে যুক্ত করুন: "+off.map(c=>c.name).join(", ");return}
+ $("goMsg").textContent="ট্যাবটা খোলা রাখুন, ল্যাপটপ যেন sleep-এ না যায়।";running=true;p.forEach(i=>{i.fs.disabled=true;i.rm.hidden=true;setMsg(i,"","লাইনে আছে")});layout();let lock;try{lock=await navigator.wakeLock?.request("screen")}catch{}
+ for(const i of p){if(!i.url){const e=check(i);if(e.length){i.state="new";i.fs.disabled=false;i.rm.hidden=false;refresh(i);continue}if(!on(i.ch,1)){i.state="wait";i.fs.disabled=false;i.rm.hidden=false;setMsg(i,"bad","লগইনের সময় শেষ। চ্যানেলটা আবার যুক্ত করে আবার শুরু করুন।");continue}}
+  i.state="up";try{await send(i);await done(i);i.ch.up.push({id:i.vid,title:i.title,at:toUTC(i.d,i.t,i.ch.tz)});drawUp()}catch(e){i.state="fail";i.fs.disabled=!!i.url;i.rm.hidden=false;setMsg(i,"bad",e.message)}}
+ running=false;try{await lock?.release()}catch{}const n=p.filter(i=>["done","thumb"].includes(i.state)).length;$("goMsg").textContent="";layout();$("goMsg").textContent=n<p.length?`${(p.length-n).toLocaleString("bn-BD")}টা ভিডিও বাকি আছে।`:"";drawCh()}
+
+/* wiring */
+function openDlg(){const noWeb=!/^https?:/.test(location.origin);$("org").textContent=noWeb?"(Vercel লিংক থেকে খুললে এখানে ঠিকানা আসবে)":location.origin;$("fileWarn").hidden=!noWeb;$("cid").disabled=$("dSave").disabled=noWeb;$("cid").value=store.get("cd_cid","");$("cidErr").textContent="";$("dlg").showModal()}
+$("setBtn").onclick=openDlg;$("dClose").onclick=()=>$("dlg").close();
+$("dSave").onclick=()=>{const v=$("cid").value.trim();if(!/^[\w-]+\.apps\.googleusercontent\.com$/.test(v)){$("cidErr").textContent=/^GOCSPX/.test(v)?"এটা Client Secret। এখানে Client ID দিন।":"Client ID-র শেষে .apps.googleusercontent.com থাকে। আবার দেখে দিন।";return}store.set("cd_cid",v);$("dlg").close()};
+$("files").onchange=e=>{addFiles(e.target.files);e.target.value=""};
+addEventListener("dragover",e=>{e.preventDefault();$("drop").classList.add("over")});addEventListener("dragleave",e=>{if(!e.relatedTarget)$("drop").classList.remove("over")});addEventListener("drop",e=>{e.preventDefault();$("drop").classList.remove("over");addFiles(e.dataTransfer.files)});
+$("bCh").append(...CH.map(c=>el("option",{value:c.handle},c.name)));$("bD").value=addDays(wall(Date.now()).d,1);
+$("bGo").onclick=()=>{const c=CH.find(c=>c.handle===$("bCh").value),n=Math.max(1,+$("bN").value||1);let k=0;for(const i of items)if(i.ch===c&&i.state==="new"){i.d=addDays($("bD").value||wall(Date.now()).d,n*k++);i.t=$("bT").value||"18:00";refresh(i)}$("goMsg").textContent=k?"":`"${c.name}"-এর কোনো ভিডিও তালিকায় নেই। আগে ভিডিওতে চ্যানেল বাছুন।`};
+$("start").onclick=start;addEventListener("beforeunload",e=>{if(running||items.some(i=>!["done","thumb"].includes(i.state)))e.preventDefault()});
+setInterval(()=>{if(!running&&CH.some(c=>c.token&&!on(c))){CH.forEach(c=>{if(!on(c))c.token=null});drawCh()}},3e4);
+drawCh();if(!store.get("cd_cid",""))openDlg();
+</script></body></html>
